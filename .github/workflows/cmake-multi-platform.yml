@@ -43,14 +43,10 @@ jobs:
           sudo apt-get install -y gcc-multilib g++-multilib
 
       # ----------------------------
-      # Generate + Build
+      # Generate + Build with the same script used locally
       # ----------------------------
-      - name: Generate Makefiles
-        run: ./premake5 gmake
-
-      - name: Build all targets
-        working-directory: projects/linux
-        run: make -j$(nproc)
+      - name: Build Linux x86 and x64
+        run: sh ./BuildProjects.sh
 
       # ----------------------------
       # Upload artifacts
@@ -98,27 +94,14 @@ jobs:
           Remove-Item premake.zip
 
       # ----------------------------
-      # Generate + Build
+      # Generate + Build with the same script used locally
       # ----------------------------
-      - name: Generate Visual Studio solution
-        run: ./premake5.exe vs2022
-
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Build Win32
-        shell: pwsh
-        run: |
-          msbuild projects/windows/gmsv_binarytable_32.vcxproj `
-            /p:Configuration=Release `
-            /p:Platform=Win32
-
-      - name: Build Win64
-        shell: pwsh
-        run: |
-          msbuild projects/windows/gmsv_binarytable_64.vcxproj `
-            /p:Configuration=Release `
-            /p:Platform=x64
+      - name: Build Windows x86 and x64
+        shell: cmd
+        run: BuildProjects.bat
 
       # ----------------------------
       # Upload artifacts
