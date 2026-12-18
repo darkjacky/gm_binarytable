@@ -2,6 +2,8 @@ name: Build gmsv_binarytable
 
 on:
   push:
+    branches:
+      - '**'
   pull_request:
 
 jobs:
@@ -117,3 +119,33 @@ jobs:
         with:
           name: gmsv_binarytable_win64
           path: build/gmsv_binarytable_win64.dll
+
+  release:
+    name: Publish GitHub release
+    needs: [build-linux, build-windows]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all platform builds
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gmsv_binarytable_*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish release with separate platform assets
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/gmsv_binarytable_linux.dll
+            release-assets/gmsv_binarytable_linux64.dll
+            release-assets/gmsv_binarytable_win32.dll
+            release-assets/gmsv_binarytable_win64.dll
