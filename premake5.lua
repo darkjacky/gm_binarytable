@@ -6,6 +6,7 @@ workspace "gmsv_binarytable"
 project "gmsv_binarytable_32"
     kind "SharedLib"
     language "C++"
+    cppdialect "C++17"
     architecture "x86"         -- 32-bit
     optimize "Speed"
     includedirs { "gmod-module-base/include/" }
@@ -46,6 +47,7 @@ project "gmsv_binarytable_32"
 project "gmsv_binarytable_64"
     kind "SharedLib"
     language "C++"
+    cppdialect "C++17"
     architecture "x86_64"      -- 64-bit
     optimize "Speed"
     includedirs { "gmod-module-base/include/" }
